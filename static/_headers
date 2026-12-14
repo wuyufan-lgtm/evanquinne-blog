@@ -3,5 +3,5 @@
   X-Frame-Options: DENY
   Referrer-Policy: strict-origin-when-cross-origin
 
-/assets/*
+/css/*
   Cache-Control: public, max-age=31536000, immutable

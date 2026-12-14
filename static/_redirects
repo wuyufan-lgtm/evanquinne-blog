@@ -12,4 +12,5 @@
 /rss.xml  /index.xml  301
 
 # Blogger 其它入口 → 首页
+/search  /  301
 /search/*  /  301
