@@ -1,0 +1,6 @@
+{{ if or .HasPrev .HasNext }}
+<nav class="pager">
+  {{ if .HasPrev }}<a class="pg" href="{{ .Prev.URL }}">&#8592; 更新的</a>{{ else }}<span class="sp"></span>{{ end }}
+  {{ if .HasNext }}<a class="pg" href="{{ .Next.URL }}">更早的 &#8594;</a>{{ end }}
+</nav>
+{{ end }}

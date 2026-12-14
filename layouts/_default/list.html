@@ -1,0 +1,11 @@
+{{ define "main" }}
+{{ $isTag := eq .Data.Singular "tag" }}
+<section class="sec rise" id="posts">
+  <div class="shead">
+    <h2>{{ if $isTag }}标签 <small>TAG</small>{{ else }}文章 <small>ARTICLES</small>{{ end }}</h2>
+    {{ if $isTag }}<span class="note">{{ .Title }}</span>{{ end }}
+  </div>
+  {{ partial "post-rows.html" (dict "pages" .Paginator.Pages) }}
+  {{ partial "pager.html" .Paginator }}
+</section>
+{{ end }}

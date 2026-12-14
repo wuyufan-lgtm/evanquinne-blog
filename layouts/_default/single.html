@@ -1,0 +1,28 @@
+{{ define "main" }}
+<div class="backrow">
+  <a href="{{ .Site.Home.RelPermalink }}">&#8592; 返回首页</a>
+</div>
+
+<article class="article rise">
+  <header class="ahead">
+    <div class="aeyebrow">
+      POST
+      {{ with .GetTerms "tags" }}<span class="dot">&#183;</span>{{ range . }}<a href="{{ .RelPermalink }}" rel="tag">{{ .LinkTitle }}</a>{{ end }}{{ end }}
+    </div>
+    <h1 class="atitle">{{ .Title }}</h1>
+    <div class="ameta">
+      <time datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">{{ .Date.Format "2006.01.02" }}</time>
+      {{ if .Lastmod.After (.Date.AddDate 0 0 1) }}<span class="dot"></span><span>更新于 {{ .Lastmod.Format "2006.01.02" }}</span>{{ end }}
+    </div>
+  </header>
+
+  <div class="abody">{{ .Content }}</div>
+
+  <footer class="afoot">
+    <div class="tags">
+      {{ with .GetTerms "tags" }}{{ range . }}<a href="{{ .RelPermalink }}" rel="tag">#{{ .LinkTitle }}</a>{{ end }}{{ end }}
+    </div>
+    <a href="{{ .Site.Home.RelPermalink }}">继续阅读 &#8594;</a>
+  </footer>
+</article>
+{{ end }}

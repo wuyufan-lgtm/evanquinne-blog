@@ -1,0 +1,21 @@
+<script>
+// 入场动画（与 evanquinne.com 主页同一套：IntersectionObserver + .rise）
+(function () {
+  var els = document.querySelectorAll('.rise');
+  var list = [];
+  for (var i = 0; i < els.length; i++) { list.push(els[i]); }
+  function showAll() { for (var n = 0; n < list.length; n++) { list[n].classList.add('in'); } }
+  var fy = document.getElementById('fy');
+  if (fy) { fy.textContent = new Date().getFullYear(); }
+  if (!('IntersectionObserver' in window)) { showAll(); return; }
+  var fired = false;
+  var io = new IntersectionObserver(function (es) {
+    fired = true;
+    for (var k = 0; k < es.length; k++) {
+      if (es[k].isIntersecting) { es[k].target.classList.add('in'); io.unobserve(es[k].target); }
+    }
+  }, { threshold: 0.12 });
+  for (var j = 0; j < list.length; j++) { io.observe(list[j]); }
+  setTimeout(function () { if (!fired) { showAll(); } }, 1800);
+})();
+</script>

@@ -1,0 +1,15 @@
+{{ define "main" }}
+<div class="backrow">
+  <a href="{{ .Site.Home.RelPermalink }}">&#8592; 返回首页</a>
+</div>
+<article class="article rise">
+  <header class="ahead">
+    <div class="aeyebrow">404</div>
+    <h1 class="atitle">页面不存在</h1>
+    <div class="ameta"><span>这个地址可能已经变更，去首页看看。</span></div>
+  </header>
+  <div class="abody">
+    <p><a href="{{ .Site.Home.RelPermalink }}">返回首页 &#8594;</a></p>
+  </div>
+</article>
+{{ end }}

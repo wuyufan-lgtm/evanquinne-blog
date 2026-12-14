@@ -1,0 +1,33 @@
+baseURL: https://blog.evanquinne.com/
+languageCode: zh-CN
+title: Evan Wu
+enableRobotsTXT: true
+
+permalinks:
+  posts: /posts/:slug/
+
+taxonomies:
+  tag: tags
+
+pagination:
+  pagerSize: 12
+
+services:
+  rss:
+    limit: -1
+
+params:
+  subtitle: BEFRIENDING TIME, EMBRACING PRESENCE
+  motto: 与时间做朋友，拥抱当下。
+  author: Evan Wu
+  email: evan@evanquinne.com
+  siteURL: https://www.evanquinne.com
+
+markup:
+  goldmark:
+    renderer:
+      unsafe: true
+    extensions:
+      typographer: false   # 智能引号在中文里分不清开合，关闭，引号按原文输出
+    parser:
+      wrapStandAloneImagesWithinParagraph: false

@@ -1,0 +1,10 @@
+{{ define "main" }}
+{{ partial "hero.html" . }}
+<section class="sec rise" id="posts">
+  <div class="shead">
+    <h2>文章 <small>ARTICLES</small></h2>
+  </div>
+  {{ partial "post-rows.html" (dict "pages" .Paginator.Pages) }}
+  {{ partial "pager.html" .Paginator }}
+</section>
+{{ end }}

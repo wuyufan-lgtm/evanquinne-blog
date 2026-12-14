@@ -1,0 +1,15 @@
+# Cloudflare Pages 重定向： Blogger 旧地址 → Hugo 新地址
+# 格式：[来源] [目标] [状态码]，按行匹配
+
+# 旧文章地址（Blogger 默认 slug 为 blog-post）
+/2026/12/blog-post.html  /posts/%E4%BE%8B%E5%A4%96%E7%BB%93%E6%9D%9F%E4%BA%86/  301
+
+# Blogger feed → Hugo RSS
+/feeds/posts/default  /index.xml  301
+/feeds/posts/summary  /index.xml  301
+/feeds/pages/default  /index.xml  301
+/atom.xml  /index.xml  301
+/rss.xml  /index.xml  301
+
+# Blogger 其它入口 → 首页
+/search/*  /  301

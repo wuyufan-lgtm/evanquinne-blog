@@ -1,0 +1,17 @@
+<div class="plist">
+{{ range .pages }}
+  {{ $p := . }}
+  <a class="prow" href="{{ $p.RelPermalink }}" title="{{ $p.Title }}">
+    <div class="pmeta">
+      <time datetime="{{ $p.Date.Format "2006-01-02T15:04:05Z07:00" }}">{{ $p.Date.Format "2006.01.02" }}</time>
+      {{ with $p.GetTerms "tags" }}<span class="ptags">{{ range . }}<span class="pcat">{{ .LinkTitle }}</span>{{ end }}</span>{{ end }}
+    </div>
+    <div class="pbody">
+      <h3 class="ptitle">{{ $p.Title }}</h3>
+      <p class="psnip">{{ $p.Summary | plainify | truncate 170 "…" }}</p>
+    </div>
+    {{ with $p.Params.image }}<div class="pthumb"><img src="{{ . | relURL }}" alt="{{ $p.Title }}" loading="lazy"></div>{{ end }}
+    <span class="parr">&#8594;</span>
+  </a>
+{{ end }}
+</div>

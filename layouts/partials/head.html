@@ -1,0 +1,22 @@
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#2B5275">
+<title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} · {{ .Site.Title }}{{ end }}</title>
+<link rel="canonical" href="{{ .Permalink }}">
+{{ range .AlternativeOutputFormats }}<link rel="{{ .Rel }}" href="{{ .Permalink }}" type="{{ .MediaType.Type }}">
+{{ end }}
+{{ with resources.Get "css/blog.css" | minify | fingerprint }}<link rel="stylesheet" href="{{ .RelPermalink }}">
+{{ end }}
+<link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
+{{ $desc := "" }}
+{{ if .IsHome }}{{ $desc = .Site.Params.subtitle }}{{ else }}{{ $desc = .Summary | plainify | truncate 120 }}{{ end }}
+<meta name="description" content="{{ $desc }}">
+<meta property="og:type" content="{{ if .IsHome }}website{{ else }}article{{ end }}">
+<meta property="og:title" content="{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }}{{ end }}">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:site_name" content="{{ .Site.Title }}">
+<meta property="og:description" content="{{ $desc }}">
+{{ with .Params.image }}<meta property="og:image" content="{{ . | absURL }}">
+{{ end }}
+<script>document.documentElement.className += ' js';</script>

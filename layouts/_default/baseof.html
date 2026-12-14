@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+{{ partial "head.html" . }}
+</head>
+<body>
+<div class="page">
+  {{ partial "topbar.html" . }}
+  {{ block "main" . }}{{ end }}
+  {{ partial "connect.html" . }}
+  {{ partial "footer.html" . }}
+</div>
+{{ partial "scripts.html" . }}
+</body>
+</html>
