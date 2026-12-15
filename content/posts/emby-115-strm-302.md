@@ -1,5 +1,5 @@
 ---
-title: "在一个 VPS 上养 Emby：片库放在 115 网盘上"
+title: "利用网盘搭建家庭影音片库"
 slug: emby-115-strm
 date: 2026-12-15T13:50:00+08:00
 draft: false
