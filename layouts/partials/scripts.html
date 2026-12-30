@@ -1,21 +1,28 @@
 <script>
-// 入场动画（与 evanquinne.com 主页同一套：IntersectionObserver + .rise）
+// 默认显示内容；仅在动画能够正常执行时启用入场效果。
 (function () {
-  var els = document.querySelectorAll('.rise');
+  var els = document.querySelectorAll('.rise:not(.article)');
   var list = [];
   for (var i = 0; i < els.length; i++) { list.push(els[i]); }
-  function showAll() { for (var n = 0; n < list.length; n++) { list[n].classList.add('in'); } }
+  function showAll() {
+    for (var n = 0; n < list.length; n++) { list[n].classList.add('in'); }
+    document.documentElement.classList.remove('motion-ready');
+  }
   var fy = document.getElementById('fy');
   if (fy) { fy.textContent = new Date().getFullYear(); }
-  if (!('IntersectionObserver' in window)) { showAll(); return; }
-  var fired = false;
-  var io = new IntersectionObserver(function (es) {
-    fired = true;
-    for (var k = 0; k < es.length; k++) {
-      if (es[k].isIntersecting) { es[k].target.classList.add('in'); io.unobserve(es[k].target); }
-    }
-  }, { threshold: 0.12 });
-  for (var j = 0; j < list.length; j++) { io.observe(list[j]); }
-  setTimeout(function () { if (!fired) { showAll(); } }, 1800);
+  if (!list.length || !('IntersectionObserver' in window)) { showAll(); return; }
+  try {
+    document.documentElement.classList.add('motion-ready');
+    var io = new IntersectionObserver(function (entries) {
+      for (var k = 0; k < entries.length; k++) {
+        if (entries[k].isIntersecting) {
+          entries[k].target.classList.add('in');
+          io.unobserve(entries[k].target);
+        }
+      }
+    }, { threshold: 0.04, rootMargin: '0px 0px 80px 0px' });
+    for (var j = 0; j < list.length; j++) { io.observe(list[j]); }
+    setTimeout(showAll, 1200);
+  } catch (e) { showAll(); }
 })();
 </script>
