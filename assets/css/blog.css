@@ -34,8 +34,8 @@ img{max-width:100%}
 .hero h1 em{font-style:normal;color:#F0DDB4}
 .hero .roles{position:relative;font-size:14px;letter-spacing:.24em;color:rgba(245,245,243,.9);margin-bottom:26px;font-weight:500}
 .hero .roles i{font-style:normal;color:rgba(245,245,243,.42);padding:0 .35em;letter-spacing:0}
-.hero .motto{position:relative;display:flex;align-items:center;gap:14px;max-width:560px;padding-top:22px;border-top:1px solid rgba(245,245,243,.22);font-family:var(--serif);font-size:15.5px;color:rgba(245,245,243,.92);letter-spacing:.06em}
-.hero .motto small{font-family:var(--sans);font-size:11.5px;letter-spacing:.18em;color:rgba(245,245,243,.55)}
+.hero .tagline{position:relative;margin-top:26px;padding-top:22px;border-top:1px solid rgba(245,245,243,.22);font-size:14.5px;letter-spacing:.05em;color:rgba(245,245,243,.92);line-height:1.9}
+.hero .tagline i{font-style:normal;color:rgba(245,245,243,.4);padding:0 .5em}
 
 /* ===================== 通用 section ===================== */
 .sec{margin-top:52px}
@@ -153,7 +153,8 @@ html.js.motion-ready .article.rise{opacity:1;transform:none;transition:none}
   .page{padding:14px 14px 48px}
   .hero{padding:38px 22px 32px;border-radius:20px}
   .hero .roles{font-size:12px;letter-spacing:.16em;line-height:2}
-  .hero .motto{flex-direction:column;align-items:flex-start;gap:6px}
+  .hero .tagline{font-size:13px;margin-top:20px;padding-top:18px}
+  .hero .tagline i{padding:0 .35em}
   .shead{flex-direction:column;gap:3px}
   .shead .note{text-align:left}
   .grid4{grid-template-columns:1fr}

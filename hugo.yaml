@@ -19,6 +19,7 @@ services:
 params:
   subtitle: BEFRIENDING TIME, EMBRACING PRESENCE
   motto: 与时间做朋友，拥抱当下。
+  tagline: 前国际建筑事务所建筑师 <i>|</i> 独立AI开发者 <i>|</i> 帮助传统行业产品出海 <i>|</i> 美股投资
   author: Evan Wu
   email: evan@evanquinne.com
   siteURL: https://www.evanquinne.com
