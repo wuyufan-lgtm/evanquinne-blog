@@ -34,6 +34,16 @@ draft: false
 - `layouts/` 页面模板；`assets/css/blog.css` 样式（设计令牌与 evanquinne.com 同源）
 - `static/_redirects` Blogger 旧地址 301；`static/_headers` 安全与缓存头
 
+## 主页最新三篇
+
+`evanquinne.com` 的“最新文章”固定展示博客最新三篇。新增或修改文章后运行：
+
+```bash
+python sync_homepage.py
+```
+
+脚本按文章日期生成标题、日期、摘要和链接，更新本地 `homepage/index.html`，再将该文件上传到主页 VPS。这样主页不依赖访客浏览器跨域读取 RSS。
+
 ## 运维
 
 见 `C:\Users\yufan\lobsterai\project\EVANQUINNE-OPS.md`。
