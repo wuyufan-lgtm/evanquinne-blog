@@ -1,6 +1,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light">
+<meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#2B5275">
 <title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} · {{ .Site.Title }}{{ end }}</title>
 <link rel="canonical" href="{{ .Permalink }}">
@@ -19,4 +19,20 @@
 <meta property="og:description" content="{{ $desc }}">
 {{ with .Params.image }}<meta property="og:image" content="{{ . | absURL }}">
 {{ end }}
-<script>document.documentElement.className += ' js';</script>
+<script>
+  /* 首次绘制前确定主题：默认跟随系统，手动选择保存在本机 */
+  (function () {
+    var theme = "system";
+    try {
+      var saved = localStorage.getItem("eq-theme");
+      if (saved === "light" || saved === "dark" || saved === "system") theme = saved;
+    } catch (e) {}
+    var dark = theme === "dark" || (theme === "system" &&
+      window.matchMedia("(prefers-color-scheme: dark)").matches);
+    document.documentElement.dataset.theme = theme;
+    document.documentElement.classList.toggle("dark", dark);
+    document.documentElement.style.colorScheme = dark ? "dark" : "light";
+    document.documentElement.classList.add("theme-ready");
+    document.documentElement.classList.add("js");
+  })();
+</script>

@@ -1,4 +1,35 @@
 <script>
+// 主题：默认跟随系统；右上角圆形图标直接切换浅色/深色（与主页一致）。
+(function () {
+  var root = document.documentElement;
+  var btn = document.getElementById('themeToggle');
+  var media = window.matchMedia('(prefers-color-scheme: dark)');
+  if (!btn) return;
+  function current() {
+    return ['system', 'light', 'dark'].indexOf(root.dataset.theme) >= 0 ? root.dataset.theme : 'system';
+  }
+  function apply(theme, persist) {
+    var dark = theme === 'dark' || (theme === 'system' && media.matches);
+    root.dataset.theme = theme;
+    root.classList.toggle('dark', dark);
+    root.style.colorScheme = dark ? 'dark' : 'light';
+    var action = dark ? '切换到浅色模式' : '切换到深色模式';
+    btn.setAttribute('aria-label', action);
+    btn.title = action;
+    if (persist) {
+      try { localStorage.setItem('eq-theme', theme); } catch (e) {}
+    }
+  }
+  btn.addEventListener('click', function () {
+    apply(root.classList.contains('dark') ? 'light' : 'dark', true);
+  });
+  function onSystemChange() { if (current() === 'system') apply('system', false); }
+  if (media.addEventListener) media.addEventListener('change', onSystemChange);
+  else media.addListener(onSystemChange);
+  apply(current(), false);
+})();
+</script>
+<script>
 // 默认显示内容；仅在动画能够正常执行时启用入场效果。
 (function () {
   var els = document.querySelectorAll('.rise:not(.article)');
